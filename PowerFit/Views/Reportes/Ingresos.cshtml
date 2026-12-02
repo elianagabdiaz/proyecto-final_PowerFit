@@ -1,0 +1,42 @@
+﻿@model IEnumerable<PowerFit.Controllers.IngresoMensual>
+
+@{
+    ViewData["Title"] = "Ingresos por mes";
+    var nombresMes = new[] { "", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                             "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" };
+}
+
+<h2>Ingresos por mes</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Todavía no hay pagos registrados.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Mes</th>
+                <th>Cantidad de pagos</th>
+                <th>Total ingresado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var i in Model)
+            {
+                <tr>
+                    <td>@nombresMes[i.Mes] @i.Anio</td>
+                    <td>@i.CantidadPagos</td>
+                    <td>@i.Total.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="2">Total general</th>
+                <th>@Model.Sum(i => i.Total).ToString("N2")</th>
+            </tr>
+        </tfoot>
+    </table>
+}

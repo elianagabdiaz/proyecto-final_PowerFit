@@ -1,0 +1,43 @@
+﻿@model IEnumerable<PowerFit.Models.Pago>
+
+@{
+    ViewData["Title"] = "Pagos";
+}
+
+<h2>Pagos</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Registrar pago</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Miembro</th>
+            <th>Plan</th>
+            <th>Monto</th>
+            <th>Fecha de pago</th>
+            <th>Vence</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pago in Model)
+        {
+            <tr>
+                <td>@pago.IdMiembroNavigation.Nombre</td>
+                <td>@pago.IdPlanNavigation.Nombre</td>
+                <td>@pago.Monto.ToString("N2")</td>
+                <td>@pago.FechaPago.ToString("dd/MM/yyyy")</td>
+                <td>@pago.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@pago.IdPago" class="btn btn-primary btn-sm">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@pago.IdPago" class="btn btn-danger btn-sm">Eliminar</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

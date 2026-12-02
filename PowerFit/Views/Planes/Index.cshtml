@@ -1,0 +1,36 @@
+﻿@model IEnumerable<PowerFit.Models.Plan>
+
+@{
+    ViewData["Title"] = "Planes";
+}
+
+<h2>Planes</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Nuevo plan</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Duración (días)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var plan in Model)
+        {
+            <tr>
+                <td>@plan.Nombre</td>
+                <td>@plan.Precio.ToString("N2")</td>
+                <td>@plan.DuracionDias</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@plan.IdPlan" class="btn btn-primary btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@plan.IdPlan" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

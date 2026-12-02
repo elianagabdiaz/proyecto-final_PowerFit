@@ -1,0 +1,90 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f6f8;
+}
+
+h2, .navbar-brand {
+    font-family: 'Arial', sans-serif;
+
+    letter-spacing: 1px;
+}
+
+.navbar {
+    background-color: #ffffff !important;
+}
+
+    .navbar-brand, .navbar-text {
+        color: #ff6a00 !important;
+    }
+
+    .navbar .nav-link {
+        color: #000000;
+    }
+
+        .btn-success {
+            background-color: #ff6b00;
+            border-color: #ff6b00;
+        }
+
+            .btn-success:hover {
+                background-color: #e05f00;
+                border-color: #e05f00;
+            }
+
+        .table thead {
+            background-color: #212529;
+            color: white;
+        }
+
+        h2, .navbar-brand {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand {
+            font-size: 1.9rem;
+        }
+
+        .frase {
+            font-size: 1.4rem;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem;
+            border-top: 2px solid #ff6b00;
+            border-bottom: 2px solid #ff6b00;
+        }

@@ -1,0 +1,20 @@
+﻿@model PowerFit.Models.Plan
+
+@{
+    ViewData["Title"] = "Eliminar plan";
+}
+
+<h2>Eliminar plan</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<p>¿Seguro que quieres eliminar el plan <strong>@Model.Nombre</strong>?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="IdPlan" />
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

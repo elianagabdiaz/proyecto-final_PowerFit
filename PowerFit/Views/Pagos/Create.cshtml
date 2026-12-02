@@ -1,0 +1,39 @@
+﻿@model PowerFit.Models.Pago
+
+@{
+    ViewData["Title"] = "Registrar pago";
+}
+
+<h2>Registrar pago</h2>
+
+<div class="alert alert-info">
+    El monto y la fecha de vencimiento se calculan automáticamente según el plan elegido.
+</div>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="IdMiembro" class="form-label">Miembro</label>
+        <select asp-for="IdMiembro" asp-items="@ViewBag.Miembros" class="form-select">
+            <option value="">-- Selecciona un miembro --</option>
+        </select>
+        <span asp-validation-for="IdMiembro" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="IdPlan" class="form-label">Plan</label>
+        <select asp-for="IdPlan" asp-items="@ViewBag.Planes" class="form-select">
+            <option value="">-- Selecciona un plan --</option>
+        </select>
+        <span asp-validation-for="IdPlan" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaPago" class="form-label">Fecha de pago</label>
+        <input asp-for="FechaPago" type="date" class="form-control" />
+        <span asp-validation-for="FechaPago" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,42 @@
+﻿@model PowerFit.Models.Pago
+
+@{
+    ViewData["Title"] = "Editar pago";
+}
+
+<h2>Editar pago</h2>
+
+<div class="alert alert-info">
+    La fecha de vencimiento se recalcula automáticamente al guardar.
+</div>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdPago" />
+
+    <div class="mb-3">
+        <label asp-for="IdMiembro" class="form-label">Miembro</label>
+        <select asp-for="IdMiembro" asp-items="@ViewBag.Miembros" class="form-select"></select>
+        <span asp-validation-for="IdMiembro" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="IdPlan" class="form-label">Plan</label>
+        <select asp-for="IdPlan" asp-items="@ViewBag.Planes" class="form-select"></select>
+        <span asp-validation-for="IdPlan" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Monto" class="form-label"></label>
+        <input asp-for="Monto" class="form-control" />
+        <span asp-validation-for="Monto" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaPago" class="form-label">Fecha de pago</label>
+        <input asp-for="FechaPago" type="date" class="form-control" />
+        <span asp-validation-for="FechaPago" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

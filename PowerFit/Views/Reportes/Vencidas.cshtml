@@ -1,0 +1,38 @@
+﻿@model IEnumerable<PowerFit.Models.Pago>
+
+@{
+    ViewData["Title"] = "Membresías vencidas";
+}
+
+<h2>Membresías vencidas</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-success">No hay membresías vencidas.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Miembro</th>
+                <th>Correo</th>
+                <th>Último plan</th>
+                <th>Venció el</th>
+                <th>Días vencida</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pago in Model)
+            {
+                <tr>
+                    <td>@pago.IdMiembroNavigation.Nombre</td>
+                    <td>@pago.IdMiembroNavigation.Correo</td>
+                    <td>@pago.IdPlanNavigation.Nombre</td>
+                    <td>@pago.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                    <td>@(DateOnly.FromDateTime(DateTime.Today).DayNumber - pago.FechaVencimiento.DayNumber)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

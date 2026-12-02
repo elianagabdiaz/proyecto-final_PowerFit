@@ -1,0 +1,19 @@
+﻿@model PowerFit.Models.Pago
+
+@{
+    ViewData["Title"] = "Eliminar pago";
+}
+
+<h2>Eliminar pago</h2>
+
+<p>
+    ¿Seguro que quieres eliminar el pago de <strong>@Model.IdMiembroNavigation.Nombre</strong>
+    (plan @Model.IdPlanNavigation.Nombre, @Model.Monto.ToString("N2"),
+    fecha @Model.FechaPago.ToString("dd/MM/yyyy"))?
+</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="IdPago" />
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
